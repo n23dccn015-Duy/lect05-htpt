@@ -1,0 +1,59 @@
+=== LAB 05 - TWO-PHASE COMMIT (TCP + WAL) ===
+[SYSTEM] P1 socket listening on 127.0.0.1:51306
+[SYSTEM] P2 socket listening on 127.0.0.1:51307
+[SYSTEM] P3 socket listening on 127.0.0.1:51308
+[SYSTEM] COORD socket listening on 127.0.0.1:51309
+
+--- CASE 1: P3 VOTE_ABORT => GLOBAL_ABORT ---
+[COORD] Tx 101 Started -> Log START_2PC
+[COORD] Multicast VOTE_REQUEST
+[P1] Log VOTE_COMMIT -> Reply VOTE_COMMIT (READY)
+[P2] Log VOTE_COMMIT -> Reply VOTE_COMMIT (READY)
+[P3] Lock conflict! -> Log VOTE_ABORT -> Reply VOTE_ABORT
+[COORD] Recv VOTE_ABORT -> Log GLOBAL_ABORT
+[COORD] Multicast GLOBAL_ABORT
+[P1] Recv GLOBAL_ABORT -> Rollback -> Log ABORT -> Reply ACK
+[P2] Recv GLOBAL_ABORT -> Rollback -> Log ABORT -> Reply ACK
+[P3] Recv GLOBAL_ABORT -> Rollback -> Log ABORT -> Reply ACK
+[SYSTEM] Tx 101 Aborted; pending ACK: []
+
+--- CASE 2: ALL VOTE_COMMIT => GLOBAL_COMMIT ---
+[COORD] Tx 102 Started -> Log START_2PC
+[COORD] Multicast VOTE_REQUEST
+[P1] Log VOTE_COMMIT -> Reply VOTE_COMMIT (READY)
+[P2] Log VOTE_COMMIT -> Reply VOTE_COMMIT (READY)
+[P3] Log VOTE_COMMIT -> Reply VOTE_COMMIT (READY)
+[COORD] All VOTE_COMMIT -> Log GLOBAL_COMMIT
+[COORD] Multicast GLOBAL_COMMIT
+[P1] Recv GLOBAL_COMMIT -> Log COMMIT -> Reply ACK
+[P2] Recv GLOBAL_COMMIT -> Log COMMIT -> Reply ACK
+[P3] Recv GLOBAL_COMMIT -> Log COMMIT -> Reply ACK
+[SYSTEM] Tx 102 Committed; pending ACK: []
+
+--- CASE 3: P2 CRASHES IN READY, REBOOTS & RECOVERS WAL ---
+[COORD] Tx 103 Started -> Log START_2PC
+[COORD] Multicast VOTE_REQUEST
+[P1] Log VOTE_COMMIT -> Reply VOTE_COMMIT (READY)
+[P2] Log VOTE_COMMIT -> Reply VOTE_COMMIT (READY)
+[P3] Log VOTE_COMMIT -> Reply VOTE_COMMIT (READY)
+[SYSTEM] Inject crash: stop P2 socket server (WAL kept on disk)
+[COORD] All VOTE_COMMIT -> Log GLOBAL_COMMIT
+[COORD] Multicast GLOBAL_COMMIT
+[P1] Recv GLOBAL_COMMIT -> Log COMMIT -> Reply ACK
+[COORD] P2 offline during decision -> ACK pending (TimeoutError)
+[P3] Recv GLOBAL_COMMIT -> Log COMMIT -> Reply ACK
+[SYSTEM] Tx 103 Committed; pending ACK: ['P2']
+[SYSTEM] Restart P2 using the same WAL file...
+[P2] REBOOT -> Read WAL -> READY transactions: ['103']
+[P2] Ask coordinator for Tx 103 -> GLOBAL_COMMIT
+[P2] Recv GLOBAL_COMMIT -> Log COMMIT -> Reply ACK
+[SYSTEM] Tx 103 recovered: P2 reached COMMIT using stable WAL + coordinator decision
+
+--- CASE 4: DUPLICATE AND LATE DECISIONS ---
+[P2] Already ABORT -> Reply ACK
+[P2] Tx 101: duplicate ACK, rejected GLOBAL_COMMIT, kept GLOBAL_ABORT
+[P2] Already COMMIT -> Reply ACK
+[P2] Tx 103: duplicate ACK, rejected GLOBAL_ABORT, kept GLOBAL_COMMIT
+
+=== DEMO COMPLETED ===
+Saved demo trace and per-node WAL files to: logs\run_20261230_174332_877286

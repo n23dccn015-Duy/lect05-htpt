@@ -1,0 +1,6 @@
+{"tx":"101","event":"START_2PC"}
+{"tx":"101","event":"GLOBAL_ABORT"}
+{"tx":"102","event":"START_2PC"}
+{"tx":"102","event":"GLOBAL_COMMIT"}
+{"tx":"103","event":"START_2PC"}
+{"tx":"103","event":"GLOBAL_COMMIT"}

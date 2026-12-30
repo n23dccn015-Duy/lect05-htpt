@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+~$*.docx
+/Lab05/logs/run_*/
+!/Lab05/logs/run_20261230_174332_877286/

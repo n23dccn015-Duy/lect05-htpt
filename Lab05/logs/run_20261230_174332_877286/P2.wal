@@ -1,0 +1,6 @@
+{"tx":"101","event":"VOTE_COMMIT"}
+{"tx":"101","event":"GLOBAL_ABORT"}
+{"tx":"102","event":"VOTE_COMMIT"}
+{"tx":"102","event":"GLOBAL_COMMIT"}
+{"tx":"103","event":"VOTE_COMMIT"}
+{"tx":"103","event":"GLOBAL_COMMIT"}

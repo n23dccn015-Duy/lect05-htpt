@@ -1,0 +1,20 @@
+LAB 05 - MO PHONG TWO-PHASE COMMIT (2PC)
+
+Yeu cau: Windows va Python 3.9 tro len. Khong can pip install.
+
+1. Mo thu muc Lab05.
+2. Bam dup file run.bat.
+3. Xem console trace:
+   - CASE 1: P3 bo phieu VOTE_ABORT, coordinator ABORT.
+   - CASE 2: Ca 3 nut COMMIT, coordinator COMMIT.
+   - CASE 3: P2 bi dung khi dang READY, sau do khoi dong lai va doc WAL.
+   - CASE 4: P2 ACK quyet dinh lap lai va tu choi quyet dinh trai nguoc.
+4. Thu muc logs/run_... duoc tao moi lan chay, gom:
+   - COORD.wal, P1.wal, P2.wal, P3.wal: trang thai ghi ben vung.
+   - console_trace.txt: log hien thi de nop minh chung.
+
+Ghi chu:
+- Lab chay 4 socket servers (COORD, P1, P2, P3) tren localhost.
+- Noi dung demo mo phong loi crash-stop va phuc hoi WAL.
+- Khong trien khai database thuc, khoa giao dich hay network partition.
+- Khi chay nhieu lan, moi lan tao thu muc logs moi, khong ghi de log cu.
