@@ -10,26 +10,7 @@ Học viện Công nghệ Bưu chính Viễn thông - Phân viện Thành phố 
 
 Xây dựng một Coordinator và ba Participant dùng TCP. Các nút ghi đồng bộ trạng thái vào Write-Ahead Log trước khi gửi phản hồi. Mô phỏng phiếu từ chối, giao dịch được cam kết và nút khởi động lại sau sự cố. Đối chiếu log mạng với WAL và giải thích trường hợp giao dịch bị chặn.
 
-[Mã nguồn](Lab05/code/) · [Nhật ký chạy](Lab05/logs/run_20261230_174332_877286/console_trace.txt) · [Bài tập và lời giải](B%C3%A0i%20T%E1%BA%ADp.docx) · [Báo cáo thiết kế](B%C3%A1o%20C%C3%A1o.docx)
-
-<details>
-<summary>Đề bài gốc và tiêu chí chấm · Nhóm 2, dòng 6 trong bảng giao bài</summary>
-
-**Two-Phase Commit (2PC) Simulator**<br>
-Python, Java, or Go (Sockets + WAL)
-
-1 Coordinator + 3 Participant socket servers with synchronous Write-Ahead Logging (WAL) and abort/reboot recovery.
-
-Coordinator & participant code, WAL log files, failure injection trace, design report.
-
-- 2PC Protocol & State Machines (40%): Correct VOTE_REQUEST, GLOBAL_COMMIT, and GLOBAL_ABORT state transitions.
-- Stable Storage Write-Ahead Logging (30%): Synchronous append of state transitions to local WAL files before sending.
-- Failure Injection & Log Recovery Test (20%): Simulates participant VOTE_ABORT and crash/reboot WAL recovery.
-- Design Report & Documentation (10%): Well-structured documentation explaining blocking limits and recovery.
-
-</details>
-
-Nội dung thực hành theo tài liệu Lecture 05, trang 53–54 của tệp PDF.
+[Mã nguồn](Lab05/code/) · [Nhật ký chạy](Lab05/logs/run_20261230_174332_877286/console_trace.txt) · [Bài tập và lời giải](B%C3%A0i%20T%E1%BA%ADp.pdf) · [Báo cáo thiết kế](B%C3%A1o%20C%C3%A1o.pdf)
 
 ## Cài đặt và chạy
 

@@ -5,3 +5,4 @@ node_modules/
 ~$*.docx
 /Lab05/logs/run_*/
 !/Lab05/logs/run_20261230_174332_877286/
+/*.docx
